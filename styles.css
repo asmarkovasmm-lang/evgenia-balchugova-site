@@ -289,3 +289,12 @@ html.motion-paused .hero-slide{transition:none}
   .case-onward-arrow svg { width: 25px; height: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .case-onward-arrow svg { transition: none; } }
+
+/* The award stays beside the introduction on desktop and overlays the portrait on narrow screens. */
+.intro-portrait{position:relative}
+.intro-portrait .award-badge--portrait{display:none}
+@media(max-width:760px){
+ .intro-heading{display:block}
+ .intro-heading .award-badge--copy{display:none}
+ .intro-portrait .award-badge--portrait{display:block;position:absolute;left:14px;bottom:14px;width:clamp(98px,27vw,122px);height:auto;object-fit:contain;filter:drop-shadow(0 3px 12px rgba(0,0,0,.2))}
+}
